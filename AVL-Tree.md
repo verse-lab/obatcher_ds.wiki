@@ -22,10 +22,10 @@ The proofs for the complexity of these functions are detailed in this paper: htt
 
 By being able to efficiently split and join AVL trees, we can effectively divide the tree into non-overlapping parts over which different batches of insertions can be run in parallel. We propose a few approaches to doing this:
 
-- Split the batch of operations in sub-batches containing roughly the same number of insert operations and split the tree as many time as needed. Run each batch on its own tree in parallel.
-- Split the batch of operations at each node with binary search using the current node key as pivot.
-- Split the batch of operations at each node with linear search using the current node key as pivot.
-- Split the batch of operations at each node with a combination of binary and linear search using the current node key as pivot.
+- Split the batch of operations in sub-batches containing roughly the same number of insert operations and split the tree as many time as needed. Run each batch on its own tree in parallel (0).
+- Split the batch of operations at each node with binary search using the current node key as pivot (1).
+- Split the batch of operations at each node with linear search using the current node key as pivot (2).
+- Split the batch of operations at each node with a combination of binary and linear search using the current node key as pivot (3).
 
 Note that the above assume a sorted array of insert operations. The `par_insert` function sorts the batch on insertions it gets before doing anything else.
 
@@ -34,8 +34,8 @@ Note that the above assume a sorted array of insert operations. The `par_insert`
 
 Since searches do not modify the data structures, we have more methods at our disposal to parallelise a batch of search queries:
 
-- Parallelise every query, starting each one at the root node.
-- Segment query batch into multiple equal smaller batches when above a threshold, starting each one at the root node.
-- Split query batch at each node with binary search using the current node key as pivot.
-- Split query batch at each node with linear search using the current node key as pivot.
-- Split query batch at each node with a combination of binary and linear search using the current node key as pivot.
+- Parallelise every query, starting each one at the root node (0).
+- Segment query batch into multiple equal smaller batches when above a threshold, starting each one at the root node (1).
+- Split query batch at each node with binary search using the current node key as pivot (2).
+- Split query batch at each node with linear search using the current node key as pivot (3).
+- Split query batch at each node with a combination of binary and linear search using the current node key as pivot (4).
